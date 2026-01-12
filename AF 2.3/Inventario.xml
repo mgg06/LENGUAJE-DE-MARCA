@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE inventario [
+
+    <!ELEMENT inventario (laboratorio, responsable, equipos+)>
+        <!ELEMENT laboratorio (numero, fecha)>
+            <!ELEMENT numero (#PCDATA)>
+            <!ELEMENT fecha (#PCDATA)>
+        <!ELEMENT responsable (nombre, cargo)>
+            <!ELEMENT nombre (#PCDATA)>
+            <!ELEMENT cargo (#PCDATA)>
+        <!ELEMENT equipos (equipo+)>
+            <!ELEMENT equipo (procesador, RAM, disco, grafica-dedicada?)>
+                 <!ATTLIST equipo id_equipo ID #REQUIRED>
+                 <!ATTLIST equipo tipo (torre | portatil) #REQUIRED>
+                 <!ATTLIST equipo estado (operativo | mantenimiento | baja) "operativo">
+                <!ELEMENT procesador (#PCDATA)>
+                <!ELEMENT RAM (#PCDATA)>
+                <!ELEMENT disco (#PCDATA)>
+                <!ELEMENT grafica-dedicada EMPTY>
+]>
+
+<inventario>
+
+    <laboratorio>
+        <numero>1</numero>
+        <fecha>15/01/2024</fecha>
+    </laboratorio>
+
+    <responsable>
+        <nombre>Ana García</nombre>
+        <cargo>Técnico Superior</cargo>
+    </responsable>
+
+    <equipos>
+
+        <equipo id_equipo="PC-001" tipo="torre" estado="operativo">
+            <procesador>Intel i5</procesador>
+            <RAM>16GB</RAM>
+            <disco>500GB SSD</disco>
+            <grafica-dedicada/>
+        </equipo>
+
+        <equipo id_equipo="PC-002" tipo="torre" estado="mantenimiento">
+            <procesador>Intel i7</procesador>
+            <RAM>32GB</RAM>
+            <disco>1TB SSD</disco>
+        </equipo>
+
+        <equipo id_equipo="LT-105" tipo="portatil" estado="operativo">
+            <procesador>AMD Ryzen 5</procesador>
+            <RAM>8GB</RAM>
+            <disco>256GB SSD</disco>
+        </equipo>
+
+    </equipos>
+
+</inventario>

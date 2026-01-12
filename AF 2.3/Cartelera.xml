@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cartelera [
+
+    <!ELEMENT cartelera (datos, peliculas)>
+    
+        <!ELEMENT datos (cine, ciudad)>
+            <!ELEMENT cine (#PCDATA)>
+            <!ELEMENT ciudad (#PCDATA)>
+            
+        <!ELEMENT peliculas (pelicula+)>
+            <!ELEMENT pelicula (titulo, director, duracion, proyeccion-3d?)>
+                <!ATTLIST pelicula codigo ID #REQUIRED>
+                <!ATTLIST pelicula clasificacion (TP | M12 | M16 | M18) #REQUIRED>
+                    <!ELEMENT titulo (#PCDATA)>
+                    <!ELEMENT director (#PCDATA)>
+                    <!ELEMENT duracion (#PCDATA)>
+                    <!ELEMENT proyeccion-3d EMPTY>
+]>
+
+<cartelera>
+    
+    <datos>
+        <cine>Multicines Centro</cine>
+        <ciudad>Madrid</ciudad>
+    </datos>
+    
+    <peliculas>
+        <pelicula codigo="P-01" clasificacion="TP">
+            <titulo>Avatar: El Camino</titulo>
+            <director>J. Cameron</director>     
+            <duracion>192 min</duracion>
+            <proyeccion-3d/>
+        </pelicula>
+        
+        <pelicula codigo="P-02" clasificacion="M12">
+            <titulo>Oppenheimer</titulo>
+            <director>C. Nolan</director>     
+            <duracion>180 min</duracion>
+        </pelicula>
+        
+        <pelicula codigo="P-03" clasificacion="TP">
+            <titulo>Barbie</titulo>
+            <director>G. Gerwig</director>     
+            <duracion>144 min</duracion>
+        </pelicula>
+        
+    </peliculas>
+    
+</cartelera>
